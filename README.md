@@ -6,18 +6,50 @@ No system daemons, no Chrome/Slack/Spotify helper ports. Just the stuff you star
 
 [한국어 README](README.ko.md)
 
+The menu bar shows a server icon and the number of dev ports. Click it:
+
 ```
-⌸ 4                                 ← icon + number of dev ports
-───────────────────────────────────
-3000   vite (my-app)              ▸   Open in Browser
-       artex (Docker)             ▸   Copy URL
-8000   uvicorn (api)              ▸   Copy LAN URL (http://192.168.1.5:3000)
-───────────────────────────────────   Open in Cursor
-Clean Up Forgotten Servers (1)    ▸   Show in Finder
-───────────────────────────────────   ─────────
-Settings                          ▸   Kill Process
-↻ Refresh                     ⌘ R
-Quit                          ⌘ Q
+3000   vite (my-app)                  ›
+3001   next (dashboard)               ›
+       artex (Docker)                 ›
+8000   uvicorn (api)                  ›
+──────────────────────────────────────
+Clean Up Forgotten Servers (1)        ›
+──────────────────────────────────────
+⚙  Settings                           ›
+↻  Refresh                         ⌘ R
+⊠  Quit                            ⌘ Q
+```
+
+Hover a server to see its details and actions:
+
+```
+PID 48213
+~/code/my-app
+node ~/code/my-app/node_modules/.bin/vite
+Uptime 2h 14m · Memory 182 MB
+Exposed to network (0.0.0.0)
+──────────────────────────────────────
+Open in Browser
+Copy URL
+Copy LAN URL (http://192.168.1.5:3000)
+Open in Cursor
+Show in Finder
+──────────────────────────────────────
+Kill Process
+```
+
+Projects group their servers and containers:
+
+```
+8787   artex (artex:local)            ›
+8788   artex (artex:local)            ›
+       postgres (postgres:16-alpine)  ›
+──────────────────────────────────────
+Open in Cursor
+Show in Finder
+──────────────────────────────────────
+Stop All
 ```
 
 Hold **⌥ Option** while the menu is open and every row turns into a one‑click **Kill** / **Stop**.
