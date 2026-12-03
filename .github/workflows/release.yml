@@ -1,6 +1,6 @@
 name: Release
 
-# git tag v0.2.0 && git push origin v0.2.0  →  GitHub Release with PortMonitor-0.2.0.dmg and .zip
+# git tag v0.2.0 && git push origin v0.2.0  →  GitHub Release with PortMonitor.dmg and PortMonitor-0.2.0.zip
 on:
   push:
     tags: ["v*"]
@@ -20,6 +20,8 @@ jobs:
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+        # PortMonitor.dmg (고정 이름) → README의 releases/latest/download/PortMonitor.dmg 링크가 항상 최신 버전을 받는다
         run: |
-          gh release create "$GITHUB_REF_NAME" build/PortMonitor-*.dmg build/PortMonitor-*.zip \
+          cp build/PortMonitor-*.dmg build/PortMonitor.dmg
+          gh release create "$GITHUB_REF_NAME" build/PortMonitor.dmg build/PortMonitor-*.zip \
             --title "$GITHUB_REF_NAME" --generate-notes

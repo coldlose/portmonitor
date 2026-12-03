@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/coldlose/portmonitor/releases/latest"><b>Download</b></a> ·
+  <a href="https://github.com/coldlose/portmonitor/releases/latest/download/PortMonitor.dmg"><b>Download</b></a> ·
   <a href="README.ko.md">한국어</a>
 </p>
 
@@ -20,7 +20,7 @@
 
 ## Install
 
-1. Download `PortMonitor-x.y.z.dmg` from [Releases](https://github.com/coldlose/portmonitor/releases/latest).
+1. Download **[PortMonitor.dmg](https://github.com/coldlose/portmonitor/releases/latest/download/PortMonitor.dmg)** (or pick a version from [Releases](https://github.com/coldlose/portmonitor/releases)).
 2. Open it and drag **PortMonitor** to **Applications**.
 3. The app is not notarized, so macOS blocks the first launch. Run this once, then open it:
    ```sh

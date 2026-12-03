@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/coldlose/portmonitor/releases/latest"><b>다운로드</b></a> ·
+  <a href="https://github.com/coldlose/portmonitor/releases/latest/download/PortMonitor.dmg"><b>다운로드</b></a> ·
   <a href="README.md">English</a>
 </p>
 
@@ -20,7 +20,7 @@
 
 ## 설치
 
-1. [Releases](https://github.com/coldlose/portmonitor/releases/latest)에서 `PortMonitor-x.y.z.dmg`를 받습니다.
+1. **[PortMonitor.dmg](https://github.com/coldlose/portmonitor/releases/latest/download/PortMonitor.dmg)**를 받습니다. 다른 버전은 [Releases](https://github.com/coldlose/portmonitor/releases)에 있습니다.
 2. 열어서 **PortMonitor**를 **Applications** 폴더로 끌어다 놓습니다.
 3. 공증받지 않은 앱이라 첫 실행 때 macOS가 막습니다. 아래 명령을 한 번 실행한 뒤 앱을 여세요.
    ```sh
