@@ -12,7 +12,7 @@ jobs:
   release:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build universal app
         run: ./build.sh --universal --zip --version "${GITHUB_REF_NAME#v}"
       - name: Create GitHub Release
