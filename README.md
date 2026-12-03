@@ -73,7 +73,7 @@ Hold **⌥ Option** while the menu is open and every row turns into a one‑clic
 
 ### Download
 
-Grab `PortMonitor-x.y.z.zip` from [Releases](https://github.com/coldlose/portmonitor/releases), unzip, and move `PortMonitor.app` to `/Applications`.
+Download `PortMonitor-x.y.z.dmg` from [Releases](https://github.com/coldlose/portmonitor/releases), open it, and drag **PortMonitor** onto the **Applications** folder. (A `.zip` of the same app is attached too.)
 
 The app is ad-hoc signed, not notarized. On first launch macOS will block it; either right-click → **Open**, allow it in **System Settings → Privacy & Security**, or run:
 
@@ -91,7 +91,7 @@ cd portmonitor
 ./build.sh --run          # build/PortMonitor.app, then launch it
 ```
 
-Other options: `--universal` (arm64 + x86_64), `--version 1.2.3`, `--zip`.
+Other options: `--universal` (arm64 + x86_64), `--version 1.2.3`, `--dmg`, `--zip`.
 
 ## Configuration
 

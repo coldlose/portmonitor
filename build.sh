@@ -6,6 +6,7 @@
 #   ./build.sh --universal          arm64 + x86_64 유니버설 바이너리 / universal binary
 #   ./build.sh --version 1.2.0      앱 버전 지정 / set app version
 #   ./build.sh --zip                build/PortMonitor-<version>.zip 생성 / create release zip
+#   ./build.sh --dmg                build/PortMonitor-<version>.dmg 생성 / create drag-to-install disk image
 set -euo pipefail
 
 cd "$(dirname "$0")"
@@ -17,12 +18,14 @@ VERSION="0.1.0"
 UNIVERSAL=0
 RUN=0
 ZIP=0
+DMG=0
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --run) RUN=1 ;;
         --universal) UNIVERSAL=1 ;;
         --zip) ZIP=1 ;;
+        --dmg) DMG=1 ;;
         --version) VERSION="$2"; shift ;;
         *) echo "unknown option: $1" >&2; exit 1 ;;
     esac
@@ -87,6 +90,20 @@ if [[ $ZIP -eq 1 ]]; then
     ditto -c -k --keepParent "$APP" "$ZIP_PATH"
     echo "Zipped $ZIP_PATH"
     shasum -a 256 "$ZIP_PATH"
+fi
+
+if [[ $DMG -eq 1 ]]; then
+    # 앱과 /Applications 바로가기를 담은 디스크 이미지 (끌어다 놓아 설치)
+    DMG_PATH="build/${APP_NAME}-${VERSION}.dmg"
+    STAGE="build/dmg"
+    rm -rf "$STAGE" "$DMG_PATH"
+    mkdir -p "$STAGE"
+    cp -R "$APP" "$STAGE/"
+    ln -s /Applications "$STAGE/Applications"
+    hdiutil create -quiet -volname "$APP_NAME" -srcfolder "$STAGE" -fs HFS+ -format UDZO -ov "$DMG_PATH"
+    rm -rf "$STAGE"
+    echo "Created $DMG_PATH"
+    shasum -a 256 "$DMG_PATH"
 fi
 
 if [[ $RUN -eq 1 ]]; then

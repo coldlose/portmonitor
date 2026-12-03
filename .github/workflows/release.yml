@@ -1,6 +1,6 @@
 name: Release
 
-# git tag v0.2.0 && git push origin v0.2.0  →  GitHub Release with PortMonitor-0.2.0.zip
+# git tag v0.2.0 && git push origin v0.2.0  →  GitHub Release with PortMonitor-0.2.0.dmg and .zip
 on:
   push:
     tags: ["v*"]
@@ -14,10 +14,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Build universal app
-        run: ./build.sh --universal --zip --version "${GITHUB_REF_NAME#v}"
+        run: ./build.sh --universal --dmg --zip --version "${GITHUB_REF_NAME#v}"
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" build/PortMonitor-*.zip \
+          gh release create "$GITHUB_REF_NAME" build/PortMonitor-*.dmg build/PortMonitor-*.zip \
             --title "$GITHUB_REF_NAME" --generate-notes
