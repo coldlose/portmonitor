@@ -1,47 +1,59 @@
-# PortMonitor
+<p align="center">
+  <img src="Resources/AppIcon.png" width="128" alt="PortMonitor 아이콘">
+</p>
 
-macOS 메뉴 바에서 **내가 띄운 로컬 개발 서버만** 보여주는 작은 네이티브 앱입니다. `node`, `python`, `vite`, `rails`, Docker 컨테이너, `kubectl port-forward` 등이 연 포트를 한눈에 보고, 클릭 한 번으로 열기·복사·종료할 수 있습니다.
+<h1 align="center">PortMonitor</h1>
 
-시스템 데몬이나 Chrome·Slack·Spotify가 연 포트는 보이지 않습니다.
+<p align="center">
+  포트 범위를 설정할 필요 없이 <b>내가 띄운 개발 서버만</b> 찾아서 보여주는 macOS 메뉴 바 앱입니다.<br>
+  클릭 한 번으로 열고, 복사하고, 끌 수 있습니다.
+</p>
 
-[English README](README.md)
+<p align="center">
+  <a href="https://github.com/coldlose/portmonitor/releases/latest"><b>다운로드</b></a> ·
+  <a href="README.md">English</a>
+</p>
 
-<img src="docs/screenshot-ko.png" width="314" alt="PortMonitor 메뉴">
-
-## 기능
-
-- **개발 서버만 표시:** 런타임 화이트리스트(node, deno, bun, python, ruby, php, java, go, dotnet, postgres, redis, mysql, nginx 등)에 있는 것만 보여줍니다. 다른 앱 번들 안의 실행 파일(Electron 앱, Chrome 등)과 ControlCenter/AirPlay(5000/7000번)는 숨깁니다.
-- **알아보기 쉬운 이름:** Vite를 실행 중인 `node`는 `vite`로, `python -m uvicorn`은 `uvicorn`으로 표시하고, 서버를 띄운 **프로젝트 폴더 이름**을 괄호 안에 붙입니다.
-- **프로젝트별 묶음:** 같은 git 저장소의 서버(예: 모노레포의 `apps/web`, `apps/api`)와 Docker Compose 프로젝트를 한 줄로 묶고, 하위 메뉴에 서버별 포트를 보여줍니다.
-- **컨테이너:** Docker Desktop, OrbStack, Colima, Rancher Desktop(`docker` CLI 사용)과 Podman을 지원합니다. 컨테이너는 `docker stop`으로 멈추므로 Docker 엔진 자체는 꺼지지 않습니다.
-- **Homebrew 서비스:** `brew services`로 띄운 postgres, redis 등은 `brew services stop`으로 멈춥니다. 그냥 kill하면 launchd가 다시 띄우기 때문입니다.
-- **터널:** `kubectl port-forward`(`svc/api · 네임스페이스`), SSH 터널(`→ db.internal:5432 via bastion`), ngrok, cloudflared quick tunnel을 표시하고, 공개 중인 로컬 포트에 **공개 URL**을 연결해 보여줍니다.
-- **포트별 동작:** 브라우저에서 열기, localhost URL 복사, 휴대폰 테스트용 **LAN URL 복사**(0.0.0.0에서 대기 중일 때만), 공개 URL 복사, 에디터로 열기(Cursor, VS Code, Windsurf, Zed 등 자동 감지), Finder에서 보기를 제공합니다.
-- **⌥ Option:** 메뉴가 열린 상태에서 Option 키를 누르면 모든 줄이 클릭 한 번으로 바로 **종료/중지**하는 줄로 바뀝니다.
-- **상세 정보:** 하위 메뉴 맨 위에 PID, 작업 디렉터리, 전체 명령줄, 가동 시간, 메모리, 네트워크 노출 여부가 회색 줄로 표시됩니다.
-- **잊힌 서버 정리:** 터미널이 닫혀 남은 서버나 24시간 넘게 실행 중인 서버를 따로 모아 "모두 종료"할 수 있습니다.
-- **서버 종료 알림(선택):** 직접 끄지 않았는데 서버가 사라지면 알림을 보냅니다.
-- **기타:** 로그인 시 자동 실행을 지원하고, 시스템 언어에 따라 한국어/영어로 표시합니다.
-- **의존성 없음:** Swift와 AppKit만 쓰고 `swiftc`로 빌드합니다. Xcode 프로젝트가 필요 없습니다.
+<p align="center">
+  <img src="docs/screenshot-ko.png" width="314" alt="PortMonitor 메뉴">
+</p>
 
 ## 설치
 
-**다운로드:** [Releases](https://github.com/coldlose/portmonitor/releases)에서 `PortMonitor-x.y.z.dmg`를 받아 열고, **PortMonitor**를 **Applications** 폴더로 끌어다 놓으세요. 같은 앱의 `.zip`도 함께 올라가 있습니다. 공증(notarization)을 받지 않은 앱이라 첫 실행 때 macOS가 막습니다. 우클릭 → **열기**를 하거나, **시스템 설정 → 개인정보 보호 및 보안**에서 허용하거나, 아래 명령을 실행하세요.
+1. [Releases](https://github.com/coldlose/portmonitor/releases/latest)에서 `PortMonitor-x.y.z.dmg`를 받습니다.
+2. 열어서 **PortMonitor**를 **Applications** 폴더로 끌어다 놓습니다.
+3. 공증받지 않은 앱이라 첫 실행 때 macOS가 막습니다. 아래 명령을 한 번 실행한 뒤 앱을 여세요.
+   ```sh
+   xattr -dr com.apple.quarantine /Applications/PortMonitor.app
+   ```
+
+macOS 13 이상에서 동작합니다(Apple Silicon, Intel 모두 지원).
+
+<details>
+<summary>소스에서 빌드</summary>
+
+Command Line Tools(`xcode-select --install`)만 있으면 됩니다. 다른 의존성은 없습니다.
 
 ```sh
-xattr -dr com.apple.quarantine /Applications/PortMonitor.app
+git clone https://github.com/coldlose/portmonitor.git
+cd portmonitor
+./build.sh --run        # 그 밖에 --universal, --dmg, --zip, --version 1.2.3
 ```
+</details>
 
-**소스에서 빌드:** macOS 13 이상과 Command Line Tools(`xcode-select --install`)가 필요합니다.
+## 기능
 
-```sh
-./build.sh --run          # build/PortMonitor.app 빌드 후 실행
-./build.sh --universal    # arm64 + x86_64
-```
+- **개발 서버만 표시:** 포트 번호가 아니라 프로세스 종류(node, python, ruby, go, java, postgres, redis 등)로 찾기 때문에 어떤 포트든 잡힙니다. 시스템 서비스나 다른 앱이 연 포트는 숨깁니다.
+- **무엇이 떠 있는지 바로 확인:** 실제 도구 이름(`vite`, `next`, `uvicorn`)과 프로젝트 폴더를 보여줍니다. 같은 저장소의 서버와 Docker Compose 컨테이너는 한 줄로 묶습니다.
+- **컨테이너와 서비스:** Docker Desktop, OrbStack, Colima, Rancher Desktop, Podman을 지원합니다. `brew services`로 띄운 서비스도 올바른 방법으로 멈춥니다.
+- **터널:** `kubectl port-forward`, SSH 터널, ngrok, cloudflared를 표시하고 공개 URL도 보여줍니다.
+- **클릭 한 번으로:** 브라우저에서 열기, URL 복사, 휴대폰 테스트용 LAN URL 복사, 에디터나 Finder로 프로젝트 열기를 할 수 있습니다.
+- **안전한 종료:** **⌥ Option**을 누른 채 클릭하면 종료됩니다. `npm run dev` 같은 터미널 작업은 Ctrl+C처럼 깔끔하게 정리하고, 재사용된 PID는 절대 죽이지 않습니다.
+- **정리:** 잊힌 서버를 찾아주고, 서버가 예기치 않게 꺼지면 알림을 보내며, 로그인 시 자동 실행도 됩니다.
 
 ## 설정
 
-**설정 → 설정 파일 열기…**를 누르면 `~/.config/portmonitor/config.json`이 만들어집니다. 파일을 저장하면 자동으로 반영되며, 키는 모두 선택 사항입니다. 각 키의 설명은 [영문 README](README.md#configuration)를 참고하세요.
+**설정 → 설정 파일 열기…**를 누르면 `~/.config/portmonitor/config.json`이 만들어집니다. 키는 모두 선택 사항이고, 저장하면 바로 반영됩니다.
 
 ```json
 {
@@ -55,9 +67,15 @@ xattr -dr com.apple.quarantine /Applications/PortMonitor.app
 }
 ```
 
+`terminateTimeout`은 강제 종료 전까지 기다리는 시간(초)입니다. `staleAfterHours`는 이 시간 넘게 떠 있으면 잊힌 서버로 보는 기준이고, `0`이면 끕니다. `editor`를 비우면 Cursor, VS Code, Windsurf, Zed 순으로 설치된 것을 씁니다.
+
+## 동작 방식
+
+`lsof`로 대기 중인 소켓을 읽고, 실행 파일이 개발 런타임인 프로세스만 남깁니다. 그다음 `ps`, `docker ps`, `podman ps`, `launchctl`, 로컬 ngrok/cloudflared API에서 정보를 더합니다. 현재 사용자의 프로세스만 보기 때문에 `sudo`가 필요 없습니다.
+
 ## 기여
 
-기본 런타임 목록, 도구 이름, HTTP가 아닌 포트 목록은 [`Sources/Config.swift`](Sources/Config.swift) 맨 위에 있습니다. 런타임이나 프레임워크 추가는 보통 한 줄짜리 PR이면 됩니다. 테스트는 `./test.sh`로 실행합니다.
+런타임, 도구 이름 같은 기본 목록은 [`Sources/Config.swift`](Sources/Config.swift) 맨 위에 있어서, 추가는 보통 한 줄짜리 PR이면 됩니다. 변경 전에 `./test.sh`로 테스트를 돌려 주세요(CI에서도 돌아갑니다).
 
 ## 라이선스
 
