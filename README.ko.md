@@ -57,7 +57,7 @@ xattr -dr com.apple.quarantine /Applications/PortMonitor.app
 
 ## 기여
 
-기본 런타임 목록, 도구 이름, HTTP가 아닌 포트 목록은 [`Sources/Config.swift`](Sources/Config.swift) 맨 위에 있습니다. 런타임이나 프레임워크 추가는 보통 한 줄짜리 PR이면 됩니다.
+기본 런타임 목록, 도구 이름, HTTP가 아닌 포트 목록은 [`Sources/Config.swift`](Sources/Config.swift) 맨 위에 있습니다. 런타임이나 프레임워크 추가는 보통 한 줄짜리 PR이면 됩니다. 테스트는 `./test.sh`로 실행합니다.
 
 ## 라이선스
 

@@ -1,5 +1,4 @@
 import AppKit
-import Darwin
 
 enum Actions {
     // MARK: 멈추기
@@ -13,7 +12,7 @@ enum Actions {
         for item in items {
             let key: String
             switch item.stop {
-            case .signal(let pid): key = "pid:\(pid)"
+            case .signal(let pid, _): key = "pid:\(pid)"
             case .brewService(let name): key = "brew:\(name)"
             case .container(let id, _): key = "ctr:\(id)"
             case .none: continue
@@ -30,27 +29,14 @@ enum Actions {
 
     private static func perform(_ method: StopMethod, timeout: TimeInterval) {
         switch method {
-        case .signal(let pid):
-            terminate(pid, timeout: timeout)
+        case .signal(let pid, let startTime):
+            ProcessControl.stop(pid, startTime: startTime, timeout: timeout)
         case .brewService(let name):
             if let brew = brewCLI { run(brew, ["services", "stop", name], timeout: 30) }
         case .container(let id, let cli):
             run(cli, ["stop", id], timeout: 30)
         case .none:
             break
-        }
-    }
-
-    /// SIGTERM 후 timeout 안에 안 죽으면 SIGKILL
-    static func terminate(_ pid: pid_t, timeout: TimeInterval) {
-        kill(pid, SIGTERM)
-        let deadline = Date().addingTimeInterval(timeout)
-        while Date() < deadline && kill(pid, 0) == 0 {
-            usleep(100_000)
-        }
-        if kill(pid, 0) == 0 {
-            kill(pid, SIGKILL)
-            usleep(200_000)
         }
     }
 

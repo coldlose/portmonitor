@@ -162,7 +162,7 @@ final class MenuController: NSObject, NSMenuDelegate {
 
     private func sameOwner(_ a: PortItem, _ b: PortItem) -> Bool {
         switch (a.stop, b.stop) {
-        case (.signal(let x), .signal(let y)): return x == y
+        case (.signal(let x, _), .signal(let y, _)): return x == y
         case (.brewService(let x), .brewService(let y)): return x == y
         case (.container(let x, _), .container(let y, _)): return x == y
         default: return false
@@ -366,7 +366,7 @@ final class MenuController: NSObject, NSMenuDelegate {
 
         // 포트가 여러 개인 프로세스는 하나로 센다
         let processCount = Set(forgotten.compactMap { item -> pid_t? in
-            if case .signal(let pid) = item.stop { return pid } else { return nil }
+            if case .signal(let pid, _) = item.stop { return pid } else { return nil }
         }).count
         let item = NSMenuItem(title: L.forgotten(processCount), action: nil, keyEquivalent: "")
         item.submenu = submenu

@@ -48,6 +48,20 @@ else
     swiftc "${SWIFT_FLAGS[@]}" -target "$(uname -m)-apple-macos${MIN_MACOS}" Sources/*.swift -o "$BIN"
 fi
 
+# 앱 아이콘: Resources/AppIcon.png (1024×1024) → AppIcon.icns
+ICON_PLIST=""
+if [[ -f Resources/AppIcon.png ]]; then
+    ICONSET="build/AppIcon.iconset"
+    rm -rf "$ICONSET" && mkdir -p "$ICONSET" "$APP/Contents/Resources"
+    for size in 16 32 128 256 512; do
+        sips -z $size $size Resources/AppIcon.png --out "$ICONSET/icon_${size}x${size}.png" >/dev/null
+        sips -z $((size * 2)) $((size * 2)) Resources/AppIcon.png --out "$ICONSET/icon_${size}x${size}@2x.png" >/dev/null
+    done
+    iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
+    rm -rf "$ICONSET"
+    ICON_PLIST="<key>CFBundleIconFile</key><string>AppIcon</string>"
+fi
+
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -69,6 +83,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <string>${MIN_MACOS}</string>
     <key>LSUIElement</key>
     <true/>
+    ${ICON_PLIST}
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>CFBundleDevelopmentRegion</key>

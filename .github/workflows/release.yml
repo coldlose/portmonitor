@@ -13,6 +13,8 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v5
+      - name: Run tests
+        run: ./test.sh
       - name: Build universal app
         run: ./build.sh --universal --dmg --zip --version "${GITHUB_REF_NAME#v}"
       - name: Create GitHub Release

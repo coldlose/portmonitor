@@ -114,13 +114,15 @@ Other options: `--universal` (arm64 + x86_64), `--version 1.2.3`, `--dmg`, `--zi
 2. Each PID's executable path (`proc_pidpath`) is checked against the allow-list; anything inside a foreign `.app` bundle is dropped.
 3. `ps` adds the command line, parent PID, uptime and memory; `lsof -d cwd` adds the working directory; the nearest `.git` folder decides the project group.
 4. `docker ps` / `podman ps` add containers (compose labels give the project), `launchctl list` identifies `brew services`, and the local ngrok / cloudflared APIs give public URLs.
-5. Killing sends `SIGTERM`, then `SIGKILL` if the process is still alive after `terminateTimeout`.
+5. Before killing, the PID's start time is checked again so a recycled PID is never hit. A server started from a terminal job (`npm run dev`, `uvicorn --reload`, …) is stopped like **Ctrl+C**: `SIGINT` to its process group — but only when that group is a single chain from the job leader to the server, so a server launched by an IDE or agent never takes its parent down. Otherwise just the server gets `SIGTERM`. Anything still alive after `terminateTimeout` gets `SIGKILL`.
 
 Only processes owned by your user are visible (no `sudo`), which is exactly the set of dev servers you can stop anyway.
 
 ## Contributing
 
 The built-in lists (runtimes, tool names, non-HTTP ports) live at the top of [`Sources/Config.swift`](Sources/Config.swift) — adding a runtime or framework is usually a one-line PR.
+
+Run the tests with `./test.sh` (no dependencies; CI runs them on every push).
 
 ```
 Sources/
@@ -131,7 +133,8 @@ Sources/
   ProcessScanner.swift    lsof / ps / cwd / brew services
   Containers.swift        docker / podman
   Tunnels.swift           kubectl, ssh, ngrok, cloudflared parsing
-  Actions.swift           kill / stop / open / copy, editor detection, LAN IP
+  Actions.swift           stop / open / copy, editor detection, LAN IP
+  ProcessControl.swift    safe kill: PID reuse check, Ctrl+C-style group stop
   SystemIntegration.swift launch at login, notifications
   Config.swift            built-in lists + config file
   Localization.swift      English / Korean strings

@@ -2,7 +2,8 @@ import Foundation
 
 /// 항목을 멈추는 방법
 enum StopMethod {
-    case signal(pid_t)                         // SIGTERM → SIGKILL
+    /// 시작 시각으로 종료 직전에 같은 프로세스인지 확인한다 (PID 재사용 방지)
+    case signal(pid: pid_t, startTime: UInt64)  // SIGINT(그룹)/SIGTERM → SIGKILL
     case brewService(name: String)             // brew services stop
     case container(id: String, cli: String)    // docker/podman stop
     case none                                  // 멈출 수 없음 (Docker Desktop 백엔드 등)

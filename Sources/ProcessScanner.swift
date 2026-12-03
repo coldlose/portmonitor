@@ -67,7 +67,8 @@ enum ProcessScanner {
             let ports = listeners[candidate.pid] ?? [:]
 
             var base = PortItem(port: nil, name: candidate.name, detail: "", kind: .process,
-                                stop: .signal(candidate.pid), identity: "")
+                                stop: .signal(pid: candidate.pid, startTime: ProcessControl.startTime(of: candidate.pid) ?? 0),
+                                identity: "")
             base.uptime = info.uptime
             base.memoryKB = info.memoryKB
             base.isOrphan = info.ppid == 1
