@@ -6,6 +6,8 @@ macOS 메뉴 바에서 **내가 띄운 로컬 개발 서버만** 보여주는 �
 
 [English README](README.md)
 
+<img src="docs/screenshot-ko.png" width="314" alt="PortMonitor 메뉴">
+
 ## 기능
 
 - **개발 서버만 표시:** 런타임 화이트리스트(node, deno, bun, python, ruby, php, java, go, dotnet, postgres, redis, mysql, nginx 등)에 있는 것만 보여줍니다. 다른 앱 번들 안의 실행 파일(Electron 앱, Chrome 등)과 ControlCenter/AirPlay(5000/7000번)는 숨깁니다.

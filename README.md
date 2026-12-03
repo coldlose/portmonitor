@@ -6,27 +6,16 @@ No system daemons, no Chrome/Slack/Spotify helper ports. Just the stuff you star
 
 [한국어 README](README.ko.md)
 
-The menu bar shows a server icon and the number of dev ports. Click it:
+<img src="docs/screenshot.png" width="314" alt="PortMonitor menu">
 
-```
-3000   vite (my-app)                  ›
-3001   next (dashboard)               ›
-       artex (Docker)                 ›
-8000   uvicorn (api)                  ›
-──────────────────────────────────────
-Clean Up Forgotten Servers (1)        ›
-──────────────────────────────────────
-⚙  Settings                           ›
-↻  Refresh                         ⌘ R
-⊠  Quit                            ⌘ Q
-```
+The menu bar shows a server icon and the number of dev ports.
 
 Hover a server to see its details and actions:
 
 ```
 PID 48213
-~/code/my-app
-node ~/code/my-app/node_modules/.bin/vite
+~/code/dashboard
+node ~/code/dashboard/node_modules/.bin/next
 Uptime 2h 14m · Memory 182 MB
 Exposed to network (0.0.0.0)
 ──────────────────────────────────────
@@ -39,12 +28,12 @@ Show in Finder
 Kill Process
 ```
 
-Projects group their servers and containers:
+Servers from the same repo — and its Docker Compose containers — are grouped (here `shop`):
 
 ```
-8787   artex (artex:local)            ›
-8788   artex (artex:local)            ›
-       postgres (postgres:16-alpine)  ›
+5173   vite (apps/web)                ›
+8000   uvicorn (apps/api)             ›
+5432   postgres (postgres:16-alpine)  ›
 ──────────────────────────────────────
 Open in Cursor
 Show in Finder

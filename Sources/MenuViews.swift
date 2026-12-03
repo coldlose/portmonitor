@@ -8,9 +8,9 @@ final class StayOpenMenuItemView: NSView {
     static let isTahoe: Bool = { if #available(macOS 26, *) { return true } else { return false } }()
     static let height: CGFloat = isTahoe ? 24 : 22
     static let iconInset: CGFloat = 16.5
-    static let titleInset: CGFloat = isTahoe ? 36 : 14
+    static let titleInset: CGFloat = isTahoe ? 35 : 14
     static let trailingInset: CGFloat = 13
-    static let keyColumnWidth: CGFloat = 6.5
+    static let keyColumnWidth: CGFloat = 9
     static let highlightInset: CGFloat = 5
     static let highlightRadius: CGFloat = isTahoe ? 6 : 4
 
