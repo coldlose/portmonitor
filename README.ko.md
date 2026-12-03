@@ -1,8 +1,6 @@
 <p align="center">
-  <img src="Resources/AppIcon.png" width="128" alt="PortMonitor 아이콘">
+  <img src="docs/banner.png" alt="PortMonitor — 그 포트에서 뭐가 돌고 있는지 바로 확인">
 </p>
-
-<h1 align="center">PortMonitor</h1>
 
 <p align="center">
   포트 범위를 설정할 필요 없이 <b>내가 띄운 개발 서버만</b> 찾아서 보여주는 macOS 메뉴 바 앱입니다.<br>
@@ -10,12 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/coldlose/portmonitor/releases/latest/download/PortMonitor.dmg"><b>다운로드</b></a> ·
+  <a href="https://github.com/coldlose/portmonitor/releases/latest/download/PortMonitor.dmg"><b>PortMonitor.dmg 다운로드</b></a> ·
   <a href="README.md">English</a>
-</p>
-
-<p align="center">
-  <img src="docs/screenshot-ko.png" width="314" alt="PortMonitor 메뉴">
 </p>
 
 ## 설치

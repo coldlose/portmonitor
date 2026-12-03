@@ -1,8 +1,6 @@
 <p align="center">
-  <img src="Resources/AppIcon.png" width="128" alt="PortMonitor icon">
+  <img src="docs/banner.png" alt="PortMonitor — What's running on that port? Now you know.">
 </p>
-
-<h1 align="center">PortMonitor</h1>
 
 <p align="center">
   A native macOS menu bar app that finds <b>the dev servers you started</b> — no port ranges to configure —<br>
@@ -10,12 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/coldlose/portmonitor/releases/latest/download/PortMonitor.dmg"><b>Download</b></a> ·
+  <a href="https://github.com/coldlose/portmonitor/releases/latest/download/PortMonitor.dmg"><b>Download PortMonitor.dmg</b></a> ·
   <a href="README.ko.md">한국어</a>
-</p>
-
-<p align="center">
-  <img src="docs/screenshot.png" width="314" alt="PortMonitor menu">
 </p>
 
 ## Install
