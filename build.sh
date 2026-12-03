@@ -108,15 +108,70 @@ if [[ $ZIP -eq 1 ]]; then
 fi
 
 if [[ $DMG -eq 1 ]]; then
-    # 앱과 /Applications 바로가기를 담은 디스크 이미지 (끌어다 놓아 설치)
+    # 앱과 /Applications 바로가기를 담은 디스크 이미지.
+    # 열면 배경의 화살표 위에 "앱 → Applications"가 놓이도록 Finder로 창을 꾸민다.
     DMG_PATH="build/${APP_NAME}-${VERSION}.dmg"
     STAGE="build/dmg"
-    rm -rf "$STAGE" "$DMG_PATH"
-    mkdir -p "$STAGE"
+    RW_DMG="build/${APP_NAME}-rw.dmg"
+    rm -rf "$STAGE" "$DMG_PATH" "$RW_DMG"
+    mkdir -p "$STAGE/.background"
     cp -R "$APP" "$STAGE/"
     ln -s /Applications "$STAGE/Applications"
-    hdiutil create -quiet -volname "$APP_NAME" -srcfolder "$STAGE" -fs HFS+ -format UDZO -ov "$DMG_PATH"
-    rm -rf "$STAGE"
+    tiffutil -cathidpicheck packaging/dmg/background.png packaging/dmg/background@2x.png \
+        -out "$STAGE/.background/background.tiff" 2>/dev/null
+
+    if [[ -d "/Volumes/${APP_NAME}" ]]; then
+        echo "warning: /Volumes/${APP_NAME} is already mounted; eject it first or the DMG layout may be applied incorrectly" >&2
+    fi
+    hdiutil create -quiet -volname "$APP_NAME" -srcfolder "$STAGE" -fs HFS+ -format UDRW -ov "$RW_DMG"
+    MOUNT=$(hdiutil attach -readwrite -noverify -noautoopen "$RW_DMG" | awk -F'\t' '/\/Volumes\//{print $NF}')
+    VOLUME=$(basename "$MOUNT")
+
+    # 마운트 직후에는 Finder가 아직 디스크를 모를 수 있어 잠시 기다린다
+    for _ in $(seq 1 30); do
+        osascript -e "tell application \"Finder\" to exists disk \"${VOLUME}\"" 2>/dev/null | grep -q true && break
+        sleep 0.5
+    done
+
+    # 아이콘 위치는 scripts/make-dmg-background.swift의 화살표 위치와 맞춘다
+    if ! osascript >/dev/null <<APPLESCRIPT
+tell application "Finder"
+    tell disk "${VOLUME}"
+        open
+        set current view of container window to icon view
+        set toolbar visible of container window to false
+        set statusbar visible of container window to false
+        set the bounds of container window to {200, 120, 860, 548}
+        set viewOptions to the icon view options of container window
+        set arrangement of viewOptions to not arranged
+        set icon size of viewOptions to 128
+        set text size of viewOptions to 13
+        set background picture of viewOptions to file ".background:background.tiff"
+        set position of item "${APP_NAME}.app" of container window to {170, 185}
+        set position of item "Applications" of container window to {490, 185}
+        close
+        open
+        update without registering applications
+        delay 2
+        close
+    end tell
+end tell
+APPLESCRIPT
+    then
+        echo "warning: Finder layout failed; the DMG will open without the arrow background" >&2
+    fi
+
+    # 볼륨 아이콘은 Finder 작업 뒤에 넣는다 (Finder가 창을 꾸미면서 지운다)
+    if [[ -f "$APP/Contents/Resources/AppIcon.icns" ]]; then
+        cp "$APP/Contents/Resources/AppIcon.icns" "$MOUNT/.VolumeIcon.icns"
+        SetFile -a C "$MOUNT" 2>/dev/null || true
+    fi
+
+    sync
+    rm -rf "$MOUNT/.fseventsd"
+    hdiutil detach -quiet "$MOUNT" || hdiutil detach -quiet -force "$MOUNT"
+    hdiutil convert -quiet "$RW_DMG" -format UDZO -imagekey zlib-level=9 -o "$DMG_PATH"
+    rm -rf "$STAGE" "$RW_DMG"
     echo "Created $DMG_PATH"
     shasum -a 256 "$DMG_PATH"
 fi
