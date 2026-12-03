@@ -24,7 +24,7 @@ macOS 메뉴 바에서 **내가 띄운 로컬 개발 서버만** 보여주는 �
 
 ## 설치
 
-**다운로드:** [Releases](../../releases)에서 `PortMonitor-x.y.z.zip`을 받아 압축을 풀고 `/Applications`로 옮기세요. 공증(notarization)을 받지 않은 앱이라 첫 실행 때 macOS가 막습니다. 우클릭 → **열기**를 하거나, **시스템 설정 → 개인정보 보호 및 보안**에서 허용하거나, 아래 명령을 실행하세요.
+**다운로드:** [Releases](https://github.com/coldlose/portmonitor/releases)에서 `PortMonitor-x.y.z.zip`을 받아 압축을 풀고 `/Applications`로 옮기세요. 공증(notarization)을 받지 않은 앱이라 첫 실행 때 macOS가 막습니다. 우클릭 → **열기**를 하거나, **시스템 설정 → 개인정보 보호 및 보안**에서 허용하거나, 아래 명령을 실행하세요.
 
 ```sh
 xattr -dr com.apple.quarantine /Applications/PortMonitor.app

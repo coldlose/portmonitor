@@ -41,7 +41,7 @@ Hold **⌥ Option** while the menu is open and every row turns into a one‑clic
 
 ### Download
 
-Grab `PortMonitor-x.y.z.zip` from [Releases](../../releases), unzip, and move `PortMonitor.app` to `/Applications`.
+Grab `PortMonitor-x.y.z.zip` from [Releases](https://github.com/coldlose/portmonitor/releases), unzip, and move `PortMonitor.app` to `/Applications`.
 
 The app is ad-hoc signed, not notarized. On first launch macOS will block it; either right-click → **Open**, allow it in **System Settings → Privacy & Security**, or run:
 
@@ -49,16 +49,12 @@ The app is ad-hoc signed, not notarized. On first launch macOS will block it; ei
 xattr -dr com.apple.quarantine /Applications/PortMonitor.app
 ```
 
-### Homebrew
-
-See [`packaging/homebrew/portmonitor.rb`](packaging/homebrew/portmonitor.rb) for a cask you can put in your own tap.
-
 ### Build from source
 
 Requires macOS 13+ and the Xcode Command Line Tools (`xcode-select --install`).
 
 ```sh
-git clone https://github.com/OWNER/portmonitor.git
+git clone https://github.com/coldlose/portmonitor.git
 cd portmonitor
 ./build.sh --run          # build/PortMonitor.app, then launch it
 ```

@@ -11,7 +11,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 APP_NAME="PortMonitor"
-BUNDLE_ID="io.github.portmonitor.PortMonitor"
+BUNDLE_ID="io.github.coldlose.PortMonitor"
 MIN_MACOS="13.0"
 VERSION="0.1.0"
 UNIVERSAL=0
